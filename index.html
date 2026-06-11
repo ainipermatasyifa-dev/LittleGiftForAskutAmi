@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Special Day 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+.back-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 10;
+    background: rgba(255,255,255,0.85);
+    padding: 8px 14px;
+    border-radius: 20px;
+}
+
+.back-btn:hover {
+    transform: scale(1.05);
+}
+
+.bg-content {
+    position: relative;
+    z-index:1;
+    padding-top: 70px; 
+}
+
+/* overlay transparan */
+.bg-section::before {
+    content: "";
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.15); /* ini = transparansi 85% */
+    z-index:0;
+}
+
+
+/* GENERAL PAGE */
+.page{
+    display:none;
+    height:100vh;
+    position:relative;  
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+/* HOME */
+#home{
+    display:flex;
+    background:linear-gradient(135deg,#4facfe,#ff6ec4);
+    color:white;
+}
+
+/* TITLE */
+.title{
+    font-family:'Pacifico', cursive;
+    font-size:38px;
+}
+
+/* SUB */
+.subtitle{
+    margin-top:20px;
+    width:60%;
+}
+
+/* INPUT */
+input{
+    margin-top:20px;
+    padding:12px;
+    border-radius:15px;
+    border:none;
+}
+
+/* BUTTON */
+button{
+    margin-top:10px;
+    padding:10px 20px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+/* ENVELOPE */
+.envelope {
+    background: #fff;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 220px;
+
+    margin-left: auto;   
+    margin-right: auto;  
+    text-align: center;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+/* BACKGROUND PASTEL */
+.end-page {
+    background: linear-gradient(135deg, #ffd6e0, #d6f0ff, #fff5cc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* TEXT */
+.end-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #333;
+    width: 70%;
+    text-align: center;
+}
+
+/* AZKA */
+#azka{ background:#1e3c72; color:white; }
+
+/* YASMINE */
+#yasmine{ background:linear-gradient(#ff9a9e,#fad0c4); color:white; }
+
+/* IMAGE */
+img{
+    width:250px;
+    border-radius:15px;
+    margin-top:10px;
+}
+
+/* LETTER */
+.letter {
+    background: #fff8dc;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    width: 60%;
+    margin-top: 20px;
+
+    margin-left: auto;   /* 🔥 center */
+    margin-right: auto;  /* 🔥 center */
+    text-align: center;  /* isi rata tengah */
+}
+
+/* Judul letter */
+#azka2 h2,
+#y2 h2 {
+    color: white;
+}
+
+/* Gift putih */
+.gift-box {
+    color: white;
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+/* Isi surat */
+.letter {
+    background: rgba(255,255,255,0.15);
+    color: white; /* 🔥 ini yang bikin putih */
+    backdrop-filter: blur(8px);
+}
+
+
+/* GIFT BOX */
+.gift-box {
+    font-size: 100px; /* 🔥 lebih besar */
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.3s ease;
+}
+
+/* efek hover */
+.gift-box:hover {
+    transform: scale(1.1);
+}
+
+/* animasi hempas */
+@keyframes dropOut {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(200px) rotate(20deg) scale(0.5);
+        opacity: 0;
+    }
+}
+.gift-drop {
+    animation: dropOut 0.6s forwards;
+}
+
+/* SPARKLE */
+.sparkle {
+    position: fixed;
+    font-size: 18px;
+    pointer-events: none;
+    animation: sparkleAnim 1s ease-out forwards;
+    color: white;
+    text-shadow: 0 0 10px white;
+}
+@keyframes sparkleAnim {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.5) translateY(-50px);
+    }
+}
+
+/* HIDDEN */
+.hidden {
+    display: none;
+}
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* END */
+#end{
+    background: linear-gradient(135deg, #ffd6e0, #d6f0ff, #fff5cc);
+    background-size: 200% 200%;
+    animation: gradientMove 6s ease infinite;
+}
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* snow */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 12px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body onclick="playMusic()" onload="snow()">
+
+<audio id="music" autoplay loop muted>
+    <source src="lagu.mp3">
+</audio>
+
+<audio id="typingSound">
+    <source src="typing.mp3">
+</audio>
+
+<!-- HOME -->
+<div id="home" class="page">
+<div class="title">❤️🐻 The Most Special Day in the World: June 12 ❤️🐻</div>
+
+<div class="subtitle">
+Ini adik ipong yang mana ya? tulis nama panggilan kalian supaya bisa membuka page selanjutnya!
+</div>
+
+<input id="name">
+<button onclick="checkName()">Masuk</button>
+</div>
+
+<!-- AZKA -->
+<div id="azka" class="page">
+<h2>💙 Happy Birthday Tanisha Azka Zhafirah 💙</h2>
+<p>Welcome to Sweet Seventeen 🥂</p>
+
+<button onclick="showPage('azka1')">🍼My Little One’s Growth🧸</button>
+<button onclick="showPage('azka2')">💌A Warm Letter from Your Sistur💌</button>
+<button onclick="showPage('azka3')">Us, with ibun💗 </button>
+<button onclick="showPage('end')">Next</button>
+</div>
+
+<div id="azka1" class="page bg-section" style="background-image:url('bgazka1.jpg')">
+     <button class="back-btn" onclick="showPage('azka')">
+        ⬅ Kembali ke Dunia Azka
+    </button>
+    <div class="bg-content">
+    <h2>🍼My Little One’s Growth🧸</h2>
+    <p id="azkaCaption">Azka kecil yang selalu ceria 🌸</p>
+    <img id="aimg" src="azka1.jpg">
+    <br>
+    <button onclick="prevA()">⬅</button>
+    <button onclick="nextA()">➡</button>
+    <br><br>
+      </div>
+</div>
+
+<div id="azka2" class="page bg-section" style="background-image:url('bgazka3.jpg')">
+    <button class="back-btn" onclick="showPage('azka')"> ⬅ Kembali ke Dunia Azka
+</button>
+    <div class="bg-content">
+        <h2>💌 A Warm Letter from Your Sistur 💌</h2>
+        <div class="gift-box" onclick="openGift(this, 'azkaLetter')">
+    🎁
+</div>
+        </div>
+        <div id="azkaLetter" class="letter hidden">
+            Hai skuttt, happy sweet seventeen ya! 
+            Di ulang tahun kamu, makan yang enak, lakuin hal yang buat kamu happy. 
+            Kamu udah masuk di umur 17, yang artinya kamu udah masuk ke fase dewasa.
+            Tapi aku yakin kamu di umur 17 jauh lebih baik di banding aku di 17 tahun.
+            Makasih ya de udah ngurusin yasmine selama aku kuliah,
+            Maaf kalo aku sekarang belum bisa bantu kamu ngurusin yasmine. 
+            Aku selalu sedih liat kamu dirumah harus nahan ini semuanya, 
+            Aku merasa bersalah banget ga ngerasain apa yang kamu rasain.
+            Maaf ya de, doain supaya aku bisa sukses dan bahagiain kalian berdua. 
+            Kamu belajar yang bener yaa, cari arah habis ini mau kuliah dimana. 
+            Kamu harus merantau de, kamu harus ngerasain keluar dari zona yang ga nyaman sekarang ini. 
+            Kamu jangan pikirin nanti yasmine gimana, biar aku gantian jagain yasmine. 
+            Kejar mimpi kamu ya de. 
+            Jaga diri kamu dari dunia luar, selalu inget Allah kalau mau ngelakuin sesuatu. 
+            Jangan lupa selalu kirim doa ke bunda ya. 
+            Sehat selalu dan sukses terus yaaa. Love u skut.
+
+        </div>
+        <br>
+    </div>
+</div>
+
+<div id="azka3" class="page bg-section" style="background-image:url('bgazka2.jpg')">
+    <button class="back-btn" onclick="showPage('azka')">
+        ⬅ Kembali ke Dunia Azka
+    </button>
+    <div class="bg-content">
+        <h2>Us, with ibun💗</h2>
+        <p id="usCaptionA">Forever together ❤️</p>
+        <img id="usImgA" src="Foto1.jpg">
+        <br><br>
+    </div>
+</div>
+
+<!-- YASMINE -->
+<div id="yasmine" class="page">
+<h2>💖 Happy Birthday Adiba Yasmine Ramadhaniansyah💖</h2>
+<p>Happy 10'th adikk cantik 💕</p>
+
+<button onclick="showPage('y1')">🍼My Little One’s Growth🧸</button>
+<button onclick="showPage('y2')">💌A Warm Letter from Your Sistur💌</button>
+<button onclick="showPage('y3')">Us, with ibun💗</button>
+<button onclick="showPage('end')">Next</button>
+</div>
+
+<div id="y1" class="page bg-section" style="background-image:url('bgyasmine1.jpg')">
+    <button class="back-btn" onclick="showPage('yasmine')"> ⬅ Kembali ke Dunia Yasmine
+</button>
+    <div class="bg-content">
+    <h2>My Little One’s Growth 💖</h2>
+    <p id="yCaption">Yasmine kecil yang gemes banget 💕</p>
+    <img id="yimg" src="yasmine1.jpg">
+    <br>
+    <button onclick="prevY()">⬅</button>
+    <button onclick="nextY()">➡</button>
+    <br><br>
+ </div>
+</div>
+
+<div id="y2" class="page bg-section" style="background-image:url('bgyasmine3.jpg')">
+    <button class="back-btn" onclick="showPage('yasmine')"> ⬅ Kembali ke Dunia Yasmine
+</button>
+    <div class="bg-content">
+    <h2>💌 A Warm Letter from Your Sistur 💌</h2>
+   <div class="gift-box" onclick="openGift(this, 'yasmineLetter')">
+    🎁
+</div>
+    </div>
+    <div id="yasmineLetter" class="letter hidden">
+        Hallo dede ami, selamat ulang tahun yang ke 10 ya!
+        Wih udah ada 2 angka nih umur dede. Dede anak baik, anak cantik, anak sholehah. 
+        Di umur dede yang ke-10 ini jangan pernah lupain shalat ya, selalu doain bunda. 
+        Kakak bangga punya dede yang selalu dapet peringkat di sekolah, dede hebat. 
+        Dede harus terus semangat ya! 
+        Dan jangan lupa dede juga harus banyak bersabar. 
+        Dede ami, ipong minta maaf ya sekarang jarang ada waktu buat dede. 
+        Maafin kakak sibuk terus sama kuliahnya, sabar ya. Sedikit lagi. 
+        Selesai kakak kuliah, kakak bakal temenin ami terus. Nanti kelas 6 SD, SMP, SMA sampe kuliah selalu kakak temenin.
+        Sehat selalu ya dede, main gadgetnya jangan lama lama ya nanti matanya sakit. 
+        Makan yang bener okeeeeeeyyy?? jangan mie terus hehehe >.<  
+        I love u so much dede cantik. 
+    </div>
+    <br>
+    </div>
+</div>
+
+<div id="y3" class="page bg-section" style="background-image:url('bgyasmine2.jpg')">
+    <button class="back-btn" onclick="showPage('yasmine')">
+        ⬅ Kembali ke Dunia Yasmine
+    </button>
+    <div class="bg-content">
+        <h2>Us, with ibun💗</h2>
+        <p id="usCaptionY">Forever together ❤️</p>
+        <img id="usImgY" src="Foto1.jpg">
+        <br><br>
+    </div>
+</div>
+
+<!-- END -->
+<div id="end" class="page end-page">
+    <div class="end-text" id="typingText"></div>
+</div>
+
+<script>
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+    document.getElementById(id).style.display='flex';
+    if(id === "end"){
+        typeText(); 
+    }
+}
+
+function checkName(){
+let n=document.getElementById("name").value.toLowerCase();
+if(n=="askut"||n=="acut"||n=="aca"){ showPage("azka"); }
+else if(n=="ami"||n=="amih"){ showPage("yasmine"); }
+else{ alert("salah 😆"); }
+}
+
+let a=["azka1.jpg","azka2.jpg","azka3.jpg"];
+let aCaption=[
+"Azka kecil yang selalu ceria 🌸",
+"Mulai tumbuh jadi anak kuat 💙",
+"Azka sekarang yang makin keren ✨"
+];
+
+let i=0;
+function nextA(){
+    i=(i+1)%a.length;
+    document.getElementById("aimg").src=a[i];
+    document.getElementById("azkaCaption").innerText=aCaption[i];
+}
+function prevA(){
+    i=(i-1+a.length)%a.length;
+    document.getElementById("aimg").src=a[i];
+    document.getElementById("azkaCaption").innerText=aCaption[i];
+}
+
+let y=["yasmine1.jpg","yasmine2.jpg","yasmine3.jpg"];
+let yCaption=[
+"Yasmine kecil yang gemes banget 💕",
+"Selalu ceria dan penuh warna 🌸",
+"Yasmine sekarang yang makin cantik ✨"
+];
+
+let j=0;
+
+// FOTO BERSAMA
+let usPhotos = [
+"Foto1.jpg",
+"Foto2.jpg",
+"Foto3.jpg",
+"Foto4.jpg",
+"Foto5.jpg",
+"Foto6.jpg",
+"Foto7.jpg",
+"Foto8.jpg",
+"Foto9.jpg",
+"Foto10.jpg",
+"Foto11.jpeg",
+"Foto12.jpeg",
+"Foto13.jpeg",
+"Foto14.jpeg",
+"Foto15.jpeg"
+];
+
+let usCaption = [
+"Missing Ibun❤️",
+"Ami with ibun❤️",
+"Makan sambil nempel ke ibun hihi💖",
+"Ami, Ibun, Askut 🌸",
+"Sweet memory ✨",
+"Growing together 💕",
+"Our little family 🤍",
+"Adik kecil with dede🌷",
+"Warm hugs (Pada bete hihi)💗",
+"Love forever, Like astor kesukaan ibun ❤️",
+"Kesayangan Ipong",
+"Selalu jadi kebanggan ipong",
+"Adik-adik manis dan pintarnya ipong",
+"Yang buat ipong happy!!",
+"I Love U soomuch!"
+];
+
+let usIndex = 0;
+
+function changeUsPhoto(){
+
+    usIndex = (usIndex + 1) % usPhotos.length;
+
+    let imgA = document.getElementById("usImgA");
+    let imgY = document.getElementById("usImgY");
+
+    if(imgA){
+        imgA.src = usPhotos[usIndex];
+    }
+
+    if(imgY){
+        imgY.src = usPhotos[usIndex];
+    }
+
+    let capA = document.getElementById("usCaptionA");
+    let capY = document.getElementById("usCaptionY");
+
+    if(capA){
+        capA.innerText = usCaption[usIndex];
+    }
+
+    if(capY){
+        capY.innerText = usCaption[usIndex];
+    }
+}
+
+setInterval(changeUsPhoto, 5000);
+
+function nextY(){
+    j=(j+1)%y.length;
+    document.getElementById("yimg").src=y[j];
+    document.getElementById("yCaption").innerText=yCaption[j];
+}
+
+function prevY(){
+    j=(j-1+y.length)%y.length;
+    document.getElementById("yimg").src=y[j];
+    document.getElementById("yCaption").innerText=yCaption[j];
+}
+
+function snow(){
+    for(let i=0;i<80;i++){
+        let s=document.createElement("div");
+        s.className="snow";
+        s.innerHTML="❄";  
+        s.style.left=Math.random()*100+"vw";
+        s.style.animationDuration=(Math.random()*3+3)+"s";
+        s.style.fontSize=(Math.random()*10+10)+"px";
+        document.body.appendChild(s);
+    }
+}
+
+function playMusic(){
+document.getElementById("music").play();
+}
+
+function openLetter(id){
+    document.getElementById(id).style.display = "block";
+}
+
+let musicStarted = false;
+
+window.addEventListener("click", function(){
+    let music = document.getElementById("music");
+
+    if(!musicStarted){
+        music.muted = false;
+        music.volume = 0.4;
+        music.play();
+
+        musicStarted = true; // 🔥 supaya ga ke-trigger lagi
+    }
+});
+
+const message = `Kakak akan selalu sayang sama dede azka dan dede yasmine ❤️
+
+Kakak juga selalu bangga sama segala hal yang udah dede capai dan yang sedang dede usahakan.
+
+Selalu kuat dan selalu ingat Allah.
+
+Bunda pasti bangga lihat dede azka dan dede yasmine yang tumbuh dengan baik.
+
+I love u all, very very very love u guys 🖤
+
+- salam hangat, ipong. `;
+
+
+function typeText(){
+    let i = 0;
+    let textElement = document.getElementById("typingText");
+    let sound = document.getElementById("typingSound");
+
+    textElement.innerHTML = "";
+
+    // 🔥 PLAY SEKALI (biar ga ke-block)
+    sound.loop = true;
+    sound.volume = 0.3;
+    sound.play();
+
+    function typing(){
+        if(i < message.length){
+            textElement.innerHTML += message.charAt(i);
+            i++;
+            setTimeout(typing, 80);
+        } else {
+            sound.pause(); // berhenti saat selesai
+        }
+    }
+
+    typing();
+}
+
+function openGift(element, letterId){
+    let rect = element.getBoundingClientRect();
+
+    // 🔥 bikin sparkle banyak
+    for(let i=0;i<15;i++){
+        let x = rect.left + Math.random()*rect.width;
+        let y = rect.top + Math.random()*rect.height;
+        createSparkle(x,y);
+    }
+
+    // animasi hempas
+    element.classList.add("gift-drop");
+
+    setTimeout(()=>{
+        element.style.display = "none";
+        document.getElementById(letterId).style.display = "block";
+    }, 500);
+}
+
+function createSparkle(x, y){
+    let s = document.createElement("div");
+    s.className = "sparkle";
+    s.innerHTML = "✨";
+    s.style.left = x + "px";
+    s.style.top = y + "px";
+    document.body.appendChild(s);
+    setTimeout(() => {
+        s.remove();
+    }, 1000);
+}
+
+</script>
+
+</body>
+</html>
